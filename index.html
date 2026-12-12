@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHIBA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#100d1c;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+header{
+padding:35px 10px;
+font-size:32px;
+font-weight:bold;
+color:#d8aaff;
+}
+.avatar{
+width:100px;height:100px;
+border-radius:50%;
+background:#39254f;
+margin:20px auto;
+display:grid;
+place-items:center;
+font-size:45px;
+border:2px solid #bd86f5;
+}
+.chat{
+background:#211b32;
+margin:20px;
+padding:22px;
+border-radius:20px;
+}
+input{
+width:100%;
+padding:15px;
+border:0;
+border-radius:12px;
+font-size:16px;
+}
+button{
+background:#a96be8;
+color:white;
+border:0;
+padding:13px 20px;
+border-radius:12px;
+margin:10px 4px;
+font-size:16px;
+}
+#reply{
+padding:15px;
+color:#e4caff;
+}
+</style>
+</head>
+<body>
+
+<header>💜 ADHIBA AI</header>
+
+<div class="avatar">A</div>
+
+<h3>আসসালামু আলাইকুম!</h3>
+<p>আমি আদিবা। তোমার AI Assistant.</p>
+
+<div class="chat">
+<input id="msg" placeholder="আমাকে কিছু বলো...">
+<button onclick="send()">পাঠাও 💬</button>
+<button onclick="speak()">🔊 কথা শুনো</button>
+<button onclick="listen()">🎤 কথা বলো</button>
+<p id="reply">আমি তোমার কথা শুনছি। ❤️</p>
+</div>
+
+<script>
+function send(){
+let msg=document.getElementById("msg").value;
+let reply=document.getElementById("reply");
+
+if(!msg.trim()){
+reply.innerText="কিছু লিখে পাঠাও।";
+return;
+}
+reply.innerText="তোমার কথা শুনলাম: "+msg;
+}
+
+function speak(){
+let speech=new SpeechSynthesisUtterance(
+"আসসালামু আলাইকুম। আমি আদিবা। তোমার সঙ্গে কথা বলতে ভালো লাগছে।"
+);
+speech.lang="bn-BD";
+speechSynthesis.speak(speech);
+}
+
+function listen(){
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+alert("এই ব্রাউজারে ভয়েস ইনপুট পাওয়া যাচ্ছে না।");
+return;
+}
+let recognition=new SpeechRecognition();
+recognition.lang="bn-BD";
+recognition.onresult=function(event){
+document.getElementById("msg").value=
+event.results[0][0].transcript;
+};
+recognition.start();
+}
+</script>
+
+</body>
+</html>
